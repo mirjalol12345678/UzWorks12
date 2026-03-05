@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UzWork</title>
+  <link rel="icon" type="image/svg+xml" href="./styles/uzwork-logo.svg">
+  <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div class="boot-loader"></div>
+  </div>
+  <script>
+    (function bootstrapUzwork() {
+      const params = new URLSearchParams(window.location.search);
+      const backendFromQuery = params.get('backend') || '';
+      let backendFromStorage = '';
+      try {
+        backendFromStorage = window.localStorage.getItem('uzwork_backend_url') || '';
+      } catch (error) {
+        backendFromStorage = '';
+      }
+
+      const hostName = (window.location.hostname || '').toLowerCase();
+      const isPrivateNetworkHost = (value) => {
+        const safeHost = String(value || '').trim().toLowerCase();
+        if (!safeHost) {
+          return false;
+        }
+        if (safeHost === 'localhost' || safeHost === '127.0.0.1' || safeHost === '[::1]') {
+          return true;
+        }
+        if (safeHost.endsWith('.local') || safeHost.endsWith('.lan')) {
+          return true;
+        }
+
+        const ipv4Match = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(safeHost);
+        if (!ipv4Match) {
+          return false;
+        }
+
+        const parts = ipv4Match.slice(1).map((item) => Number(item));
+        if (parts.some((item) => !Number.isInteger(item) || item < 0 || item > 255)) {
+          return false;
+        }
+
+        const [first, second] = parts;
+        return (
+          first === 10
+          || first === 127
+          || (first === 192 && second === 168)
+          || (first === 172 && second >= 16 && second <= 31)
+        );
+      };
+      const isPrivateHost = isPrivateNetworkHost(hostName);
+      let safeBackendFromStorage = backendFromStorage.trim();
+      if (safeBackendFromStorage && !isPrivateHost) {
+        try {
+          const storedHost = new URL(safeBackendFromStorage).hostname.toLowerCase();
+          if (isPrivateNetworkHost(storedHost)) {
+            safeBackendFromStorage = '';
+            window.localStorage.removeItem('uzwork_backend_url');
+          }
+        } catch (error) {
+          safeBackendFromStorage = '';
+        }
+      }
+      const currentPort = window.location.port || '';
+      const isFrontendDevPort = Boolean(currentPort && !['80', '443', '3000'].includes(currentPort));
+      const fallbackBackend = isPrivateHost && isFrontendDevPort
+        ? `${window.location.protocol === 'https:' ? 'https:' : 'http:'}//${window.location.hostname || 'localhost'}:3000`
+        : window.location.origin;
+      const selectedBase = (backendFromQuery || safeBackendFromStorage || fallbackBackend).trim();
+      const backendBase = (selectedBase || fallbackBackend).replace(/\/+$/, '');
+      window.__UZWORK_BACKEND_URL = backendBase;
+      const currentOrigin = window.location.origin.replace(/\/+$/, '');
+      const isVercelHost = /\.vercel\.app$/i.test(hostName);
+      // Vercel serverless deploymentda websocket doimiy ishlamaydi.
+      // Shu holatda socket clientni o'chirib, frontend xatolarini kamaytiramiz.
+      window.__UZWORK_DISABLE_SOCKET = Boolean(isVercelHost && backendBase === currentOrigin);
+
+      const primarySocketScript = document.createElement('script');
+      primarySocketScript.src = 'https://cdn.socket.io/4.8.1/socket.io.min.js';
+      primarySocketScript.async = true;
+      primarySocketScript.crossOrigin = 'anonymous';
+
+      primarySocketScript.onerror = () => {
+        if (!isPrivateHost) {
+          console.warn('Socket CDN yuklanmadi, fallback o‘tkazib yuborildi.');
+          return;
+        }
+
+        const fallbackSocketScript = document.createElement('script');
+        fallbackSocketScript.src = `${backendBase}/socket.io/socket.io.js`;
+        fallbackSocketScript.async = true;
+        fallbackSocketScript.onerror = () => {
+          console.error('Socket script yuklanmadi:', fallbackSocketScript.src);
+        };
+        document.head.appendChild(fallbackSocketScript);
+      };
+
+      document.head.appendChild(primarySocketScript);
+
+      window.setTimeout(() => {
+        const appRoot = document.getElementById('app');
+        if (!appRoot || !appRoot.querySelector('.boot-loader')) {
+          return;
+        }
+
+        appRoot.innerHTML = `
+          <article class="card empty-card">
+            <h2>Ilova ochilmadi</h2>
+            <p class="muted">Sahifani Ctrl+F5 bilan yangilang. Agar local rejimda bo'lsangiz backendni <strong>http://127.0.0.1:3000</strong> da ishga tushiring.</p>
+          </article>
+        `;
+      }, 5000);
+    }());
+  </script>
+  <script type="module" src="./js/app.js?v=20260303_2208"></script>
+</body>
+</html>

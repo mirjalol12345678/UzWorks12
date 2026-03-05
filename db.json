@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "seeded": true
+  },
+  "users": [
+    {
+      "id": "9fe9f3ca-565e-4f30-91e0-a15c376fb28d",
+      "name": "Azizbek Karimov",
+      "email": "azizbek@uzwork.uz",
+      "role": "freelancer",
+      "speciality": "development",
+      "rating": 4.9,
+      "completedJobs": 120,
+      "bio": "Mobil va web ilovalar ishlab chiqish bo‘yicha tajribali mutaxassis.",
+      "websiteLink": "https://azizbek-dev.uz",
+      "portfolioLink": "https://github.com/azizbek-karimov",
+      "passwordHash": "$2a$10$79UCh/GRc5wsZAOX8vw8KuJeHoixKth.ipCDLFCR6W5RSEQ6CpqU6",
+      "createdAt": "2026-03-03T09:49:41.652Z"
+    },
+    {
+      "id": "9a830657-a2d1-4468-b48f-410f4cf44b5d",
+      "name": "Dilnoza Raximova",
+      "email": "dilnoza@uzwork.uz",
+      "role": "freelancer",
+      "speciality": "design",
+      "rating": 4.8,
+      "completedJobs": 96,
+      "bio": "Brend dizayn va UI/UX bo‘yicha kreativ freelancer.",
+      "websiteLink": "https://dilnozadesign.uz",
+      "portfolioLink": "https://behance.net/dilnoza-raximova",
+      "passwordHash": "$2a$10$5eRCCYepPxP2LmIougI/XubNJOGguemFpx8RPnkBw6RlVX0Jb/zca",
+      "createdAt": "2026-03-03T09:49:41.757Z"
+    },
+    {
+      "id": "4dc52115-4d3c-4a5b-bb1c-c9ae7622b488",
+      "name": "Sardorbek Ismoilov",
+      "email": "sardorbek@uzwork.uz",
+      "role": "freelancer",
+      "speciality": "marketing",
+      "rating": 5,
+      "completedJobs": 157,
+      "bio": "SMM va performance marketing bo‘yicha ekspert.",
+      "websiteLink": "https://sardormarketing.uz",
+      "portfolioLink": "https://linkedin.com/in/sardorbek-ismoilov",
+      "passwordHash": "$2a$10$La9iPZxVU5VbtQq/QsJQyeHZb5NkzJbzQoz3hc3u1UZjrzD2wIgly",
+      "createdAt": "2026-03-03T09:49:41.857Z"
+    },
+    {
+      "id": "a97d9839-37b9-4aa7-becf-c583ae7b5a10",
+      "name": "Jamshid Aliyev",
+      "email": "jamshid@uzwork.uz",
+      "role": "client",
+      "speciality": "client",
+      "rating": 4.9,
+      "completedJobs": 32,
+      "bio": "Test bio",
+      "websiteLink": "https://example.uz",
+      "portfolioLink": "",
+      "passwordHash": "$2a$10$67x3KVFmNR5BafmA0c8IoOf4NoV1HporftnT6i2oN9wV8V5v4lhoy",
+      "createdAt": "2026-03-03T09:49:41.956Z"
+    },
+    {
+      "id": "d8c0a2b3-3fdf-4c88-9a24-465447783e76",
+      "name": "Mirjalol Obidjonov",
+      "email": "mirjalolobidjonov32@gmail.com",
+      "passwordHash": "$2a$10$WRnXqlSmDzgNKbfpX4nUpumYbyBfNFdp8umFnoyzHe0jWgos.2/PW",
+      "role": "client",
+      "speciality": "client",
+      "rating": 5,
+      "completedJobs": 0,
+      "bio": "",
+      "websiteLink": "",
+      "portfolioLink": "",
+      "createdAt": "2026-03-03T16:23:51.879Z"
+    },
+    {
+      "id": "1d01a491-71d3-4fa0-aac4-61a5e04f423a",
+      "name": "Oyatillo Mullajonov",
+      "email": "mullajonovadilyora2@gmail.com",
+      "passwordHash": "$2a$10$zJOqwUrm4FYE2OeHc8huxu5fkUja0R2wc1kdT3W.NEZd4Xj2CcoAC",
+      "role": "freelancer",
+      "speciality": "design",
+      "rating": 4.6,
+      "completedJobs": 12,
+      "bio": "",
+      "websiteLink": "",
+      "portfolioLink": "",
+      "createdAt": "2026-03-03T16:26:25.564Z"
+    }
+  ],
+  "gigs": [
+    {
+      "id": "0c1d30be-f7cd-4392-85bf-57e7ecbe3e02",
+      "ownerId": "9fe9f3ca-565e-4f30-91e0-a15c376fb28d",
+      "title": "Flutter mobil ilova yaratish",
+      "description": "Biznesingiz uchun zamonaviy, tezkor va responsive Flutter ilova.",
+      "category": "development",
+      "price": 3500000,
+      "rating": 4.9,
+      "createdAt": "2026-03-03T09:49:41.957Z"
+    },
+    {
+      "id": "2360444b-e03d-40fa-bb25-b9edd7f41120",
+      "ownerId": "9fe9f3ca-565e-4f30-91e0-a15c376fb28d",
+      "title": "Node.js REST API ishlab chiqish",
+      "description": "Express va JWT asosida xavfsiz backend yaratish.",
+      "category": "development",
+      "price": 2800000,
+      "rating": 4.8,
+      "createdAt": "2026-03-03T09:49:41.957Z"
+    },
+    {
+      "id": "626370f2-856e-4711-aa29-ace60f114ffe",
+      "ownerId": "9a830657-a2d1-4468-b48f-410f4cf44b5d",
+      "title": "Brend logo va identika",
+      "description": "Kompaniya uchun professional logo va brand guideline.",
+      "category": "design",
+      "price": 1200000,
+      "rating": 4.8,
+      "createdAt": "2026-03-03T09:49:41.957Z"
+    },
+    {
+      "id": "10f5e3a0-6abb-48c0-93df-8b448ca70935",
+      "ownerId": "9a830657-a2d1-4468-b48f-410f4cf44b5d",
+      "title": "UI/UX dizayn prototipi",
+      "description": "Figma asosida to‘liq UX flow va modern UI screenlar.",
+      "category": "design",
+      "price": 1800000,
+      "rating": 4.7,
+      "createdAt": "2026-03-03T09:49:41.957Z"
+    },
+    {
+      "id": "362f9e57-76f8-4cd3-85c4-05276b47dd34",
+      "ownerId": "4dc52115-4d3c-4a5b-bb1c-c9ae7622b488",
+      "title": "SMM strategiya va kontent plan",
+      "description": "30 kunlik kontent va reklama strategiyasi.",
+      "category": "marketing",
+      "price": 1600000,
+      "rating": 5,
+      "createdAt": "2026-03-03T09:49:41.957Z"
+    },
+    {
+      "id": "f60da977-8417-407a-aec5-b866fc82a2b2",
+      "ownerId": "4dc52115-4d3c-4a5b-bb1c-c9ae7622b488",
+      "title": "SEO audit va optimizatsiya",
+      "description": "Saytingiz uchun texnik audit va amaliy SEO plan.",
+      "category": "marketing",
+      "price": 1400000,
+      "rating": 4.9,
+      "createdAt": "2026-03-03T09:49:41.957Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "02682c14-8f52-43d7-9279-e1bbc4f04a36",
+      "gigId": "0c1d30be-f7cd-4392-85bf-57e7ecbe3e02",
+      "buyerId": "a97d9839-37b9-4aa7-becf-c583ae7b5a10",
+      "freelancerId": "9fe9f3ca-565e-4f30-91e0-a15c376fb28d",
+      "status": "pending",
+      "createdAt": "2026-03-04T05:52:50.779Z"
+    }
+  ],
+  "conversations": [
+    {
+      "id": "9e265998-2904-4d03-b1e1-a4e9d300fa65",
+      "gigId": "0c1d30be-f7cd-4392-85bf-57e7ecbe3e02",
+      "participants": [
+        "a97d9839-37b9-4aa7-becf-c583ae7b5a10",
+        "9fe9f3ca-565e-4f30-91e0-a15c376fb28d"
+      ],
+      "updatedAt": "2026-03-04T05:52:50.821Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "89a49c9a-388b-444b-9c6a-fad5ca5821c3",
+      "conversationId": "9e265998-2904-4d03-b1e1-a4e9d300fa65",
+      "fromUserId": "9fe9f3ca-565e-4f30-91e0-a15c376fb28d",
+      "text": "Assalomu alaykum, loyiha tafsilotlarini yuborsangiz boshlaymiz.",
+      "createdAt": "2026-03-03T09:49:41.957Z"
+    },
+    {
+      "id": "ba6cb8d6-80ab-4fbb-9520-29404eec3272",
+      "conversationId": "9e265998-2904-4d03-b1e1-a4e9d300fa65",
+      "fromUserId": "a97d9839-37b9-4aa7-becf-c583ae7b5a10",
+      "text": "Albatta, texnik topshiriq tayyor, hozir yuboraman.",
+      "createdAt": "2026-03-03T09:49:41.957Z"
+    },
+    {
+      "id": "a013795b-7e96-4255-87c2-d5ef9ea8b194",
+      "conversationId": "9e265998-2904-4d03-b1e1-a4e9d300fa65",
+      "fromUserId": "a97d9839-37b9-4aa7-becf-c583ae7b5a10",
+      "text": "Salom test",
+      "createdAt": "2026-03-04T05:52:50.821Z"
+    }
+  ],
+  "categories": [
+    "development",
+    "design",
+    "marketing",
+    "video",
+    "writing",
+    "support"
+  ]
+}
